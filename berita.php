@@ -1,0 +1,3 @@
+<?php $title='Berita'; $page='berita'; include 'header.php'; ?><main><h2>Berita</h2>
+<?php $q=$conn->query("SELECT * FROM berita ORDER BY id DESC"); if($q&&$q->num_rows>0): ?><div class="grid"><?php while($r=$q->fetch_assoc()): ?><div class="card"><span class="tag"><?=e($r['tanggal'])?></span><h3><?=e($r['judul'])?></h3><p><?=e($r['isi'])?></p></div><?php endwhile; ?></div><?php else: ?><div class="box">Belum ada berita.</div><?php endif; ?>
+</main><?php include 'footer.php'; ?>

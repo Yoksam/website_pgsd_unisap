@@ -1,0 +1,3 @@
+<?php $title='Kurikulum'; $page='kurikulum'; include 'header.php'; ?><main><h2>Kurikulum PGSD</h2><p class="subtitle">Mata kuliah per semester - bisa diubah dari Admin</p>
+<?php $q=$conn->query("SELECT * FROM kurikulum ORDER BY semester, id"); if($q&&$q->num_rows>0): ?><table><tr><th>Semester</th><th>Kode</th><th>Mata Kuliah</th><th>SKS</th></tr><?php while($r=$q->fetch_assoc()): ?><tr><td>Semester <?=e($r['semester'])?></td><td><?=e($r['kode'])?></td><td><?=e($r['matkul'])?></td><td><?=e($r['sks'])?></td></tr><?php endwhile; ?></table><?php else: ?><div class="box">Belum ada data kurikulum.</div><?php endif; ?>
+</main><?php include 'footer.php'; ?>
